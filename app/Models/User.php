@@ -12,8 +12,26 @@ use Illuminate\Notifications\Notifiable;
 class User extends Authenticatable
 {
     use HasFactory, ApiScopes;
-    public function agendas(){
-    return $this->hasMany(Agenda::class);
+    protected $fillable = ['name','lastname','email','country','phone','pasword'];
+
+//listas blancas
+    protected $allowIncluded = ['roles','carts','delivery','company','orders','company.products','delivery.vehicle','carts.product','orders.service'];
+    protected $allowFilter = ['id','name','lastname','email','country','phone','pasword'];  
+    protected $allowSort = ['id', 'name','lastname','email','country','phone','pasword'];
+    public function roles(){
+    return $this->belongsToMany(Role::class);
+}
+public function carts(){
+    return $this->hasMany(Cart::class);
+}
+public function delivery(){
+    return $this->hasOne(Delivery::class);
+}
+public function company(){
+    return $this->hasOne(Company::class);
+}
+public function orders(){
+    return $this->hasMany(Order::class);
 }
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
@@ -23,11 +41,7 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
-    protected $fillable = [
-        'name',
-        'email',
-        'password',
-    ];
+    
 
     /**
      * The attributes that should be hidden for serialization.

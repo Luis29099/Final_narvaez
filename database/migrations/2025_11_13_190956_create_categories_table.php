@@ -11,16 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('agendas', function (Blueprint $table) {
-               $table->id();
-            $table->string('nombre');
-            $table->string('horarios');
-             $table->string('activo');
+        Schema::create('categories', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->string('description');
 
-            $table->unsignedBigInteger('user_id');
-            $table-> foreign('user_id')
+            $table->unsignedBigInteger('company_id');
+            $table-> foreign('company_id')
             ->references('id')
-            ->on('users')
+            ->on('companies')
             ->onDelete('cascade')
             ->onUpdate('cascade');
             $table->timestamps();
@@ -32,6 +31,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('agendas');
+        Schema::dropIfExists('categories');
     }
 };

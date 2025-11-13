@@ -3,24 +3,24 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Models\Agenda;
+use App\Models\Role;
 use Illuminate\Http\Request;
 
-class AgendaController extends Controller
+class RoleController extends Controller
 {
-    public function index()
+                             public function index()
     {
         // $category = Category::included()->findOrFail(2);
         // $categories=Category::included()->get();
       //  $categories=Category::included()->filter()->sort()->get();
         // $agenda=Agenda::included()->filter()->sort()->get();
-        $agendas=Agenda::included()->filter()->sort()->getOrPaginate();
+        $roles=Role::included()->filter()->sort()->getOrPaginate();
         //$categories=Category::included()->filter()->get();
 
         //$categories = Category::all();
         //$categories = Category::with(['posts.user'])->get();
 
-        return response()->json($agendas);
+        return response()->json($roles);
     }
 
     /**
@@ -38,9 +38,9 @@ class AgendaController extends Controller
             'activo' => 'required|max:255'
         ]);
 
-        $agenda = Agenda::create($request->all());
+        $role = Role::create($request->all());
 
-        return response()->json($agenda);
+        return response()->json($role);
     }
 
     /**
@@ -51,29 +51,29 @@ class AgendaController extends Controller
      */
     public function show($id) //si se pasa $id se utiliza la comentada
     {
-        $agenda = Agenda::findOrFail($id);
+        $role = Role::findOrFail($id);
         // $category = Category::with(['posts.user'])->findOrFail($id);
         // $category = Category::with(['posts'])->findOrFail($id);
-        return response()->json($agenda);
+        return response()->json($role);
     }
 
-    public function update(Request $request, Agenda $agenda)
+    public function update(Request $request, Role $role)
     {
         $request->validate([
             'nombre' => 'required|max:255',
             'horarios' => 'required|max:255',
-            'activo' => 'required|max:255' . $agenda->id,
+            'activo' => 'required|max:255' . $role->id,
 
         ]);
 
-        $agenda->update($request->all());
+        $role->update($request->all());
 
-        return $agenda;
+        return $role;
     }
 
-    public function destroy(Agenda $agenda)
+    public function destroy(Role $role)
     {
-        $agenda->delete();
-        return $agenda;
+        $role->delete();
+        return $role;
     }
 }
